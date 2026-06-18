@@ -1,0 +1,53 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+.sidebar {
+  width: 280px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.mainContent {
+  flex: 1;
+  background: var(--background);
+  overflow: hidden; /* Main content area itself should not scroll */
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Center the control panel card */
+}
+
+.previewArea {
+  width: 400px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+@media (max-width: 1200px) {
+  .sidebar { width: 220px; }
+  .previewArea { width: 340px; }
+}
+
+@media (max-width: 1024px) {
+  .container { flex-direction: column; overflow-y: auto; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+  .previewArea { width: 100%; border-left: none; border-top: 1px solid var(--border); }
+}
